@@ -29,10 +29,11 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          # Wartości z Variables/Secrets (jeśli ustawione), inaczej publiczne domyślne dla projektu
-          # "korona". Klucz publishable jest publiczny z założenia (chroni RLS) i i tak trafia do bundla.
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL || 'https://stnsislxdqqewbaichur.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY || 'sb_publishable_MOkGnJr8ZRHuUYOorznf2g_bAsDS2P2' }}
+          # Stałe, publiczne dane projektu "korona". Celowo NIE czytamy ich z Variables/Secrets:
+          # wszystko z VITE_* trafia do publicznego bundla, a w Variables wylądował już klucz sb_secret_.
+          # Klucz publishable jest publiczny z założenia (bezpieczeństwo trzyma RLS).
+          VITE_SUPABASE_URL: https://stnsislxdqqewbaichur.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_MOkGnJr8ZRHuUYOorznf2g_bAsDS2P2
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
